@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Draper River View Stake Mission Prep 2026–2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --bg:#0B1530;
+    --bg-deep:#060B1A;
+    --bg-rise:#16234A;
+    --card:#132148;
+    --card-hi:#18295A;
+    --ink:#EEF2FC;
+    --ink-soft:#A7B2CE;
+    --gold:#CB9B4C;
+    --gold-soft:#E8C483;
+    --accent:#3FA0FF;
+    --accent-soft:#8FCBFF;
+    --line:rgba(167,178,206,0.18);
+    --paper:#F7F2E7;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .sky{
+    position:relative;
+    background:linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 55%, var(--bg-rise) 100%);
+    overflow:hidden;
+    padding-bottom:2px;
+  }
+
+  header{
+    position:relative;
+    z-index:3;
+    text-align:center;
+    padding:56px 24px 40px;
+  }
+
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--accent-soft);
+    background:rgba(63,160,255,0.12);
+    border:1px solid rgba(63,160,255,0.35);
+    padding:7px 14px;
+    border-radius:999px;
+    margin:0 0 20px;
+  }
+  .badge::before{
+    content:"";
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--accent-soft);
+    box-shadow:0 0 8px var(--accent);
+  }
+
+  .eyebrow{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:800;
+    font-size:clamp(1.6rem, 6vw, 2.5rem);
+    letter-spacing:-0.01em;
+    color:var(--gold-soft);
+    margin:0 0 6px;
+    line-height:1.1;
+  }
+
+  h1{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:clamp(1.4rem, 4.5vw, 2.1rem);
+    letter-spacing:-0.01em;
+    line-height:1.15;
+    margin:0 0 16px;
+    color:var(--ink);
+  }
+
+  .tagline{
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    max-width:36ch;
+    margin:0 auto;
+  }
+
+  main{ max-width:680px; margin:0 auto; padding:0 24px 64px; }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:28px 26px;
+    margin-top:24px;
+    position:relative;
+    z-index:3;
+  }
+
+  .detail-row{
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .detail-row:last-child{ border-bottom:none; }
+
+  .detail-icon{
+    flex-shrink:0;
+    width:38px; height:38px;
+    border-radius:11px;
+    background:rgba(63,160,255,0.14);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--accent-soft);
+  }
+  .detail-icon svg{ width:19px; height:19px; }
+
+  .detail-text{ padding-top:6px; }
+
+  .detail-label{
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-soft);
+    display:block;
+    margin-bottom:4px;
+  }
+
+  .detail-value{ font-size:1.03rem; color:var(--ink); font-weight:500; }
+
+  .directions-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:10px;
+    font-family:'Work Sans', sans-serif;
+    font-size:0.88rem;
+    font-weight:600;
+    color:var(--bg-deep);
+    background:var(--accent-soft);
+    padding:8px 14px;
+    border-radius:999px;
+    text-decoration:none;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .directions-btn:hover{ background:#fff; transform:translateY(-1px); }
+
+  .about{ margin-top:40px; }
+  .about h2{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:1.35rem;
+    color:var(--ink);
+    margin:0 0 12px;
+  }
+  .about p{ color:var(--ink-soft); font-size:1rem; margin:0; }
+
+  .schedule{ margin-top:48px; }
+  .schedule h2{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:1.35rem;
+    color:var(--ink);
+    margin:0 0 6px;
+  }
+  .schedule > p.intro{ color:var(--ink-soft); font-size:0.95rem; margin:0 0 20px; }
+
+  .tabs{
+    display:flex;
+    gap:8px;
+    margin-bottom:22px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:5px;
+  }
+  .tab-btn{
+    flex:1;
+    font-family:'Work Sans', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    padding:10px 10px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .tab-btn.active{
+    color:var(--bg-deep);
+    background:var(--accent-soft);
+  }
+
+  .session-goal{
+    font-size:0.92rem;
+    color:var(--ink-soft);
+    background:rgba(63,160,255,0.08);
+    border-left:3px solid var(--accent);
+    padding:14px 16px;
+    border-radius:0 12px 12px 0;
+    margin:0 0 20px;
+  }
+  .session-goal strong{ color:var(--ink); }
+
+  .session-title{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:1.08rem;
+    color:var(--gold-soft);
+    margin:0 0 4px;
+  }
+
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+
+  .week-row{
+    display:flex;
+    gap:16px;
+    padding:14px 4px;
+    border-bottom:1px solid var(--line);
+    border-radius:10px;
+    transition:background 0.15s ease;
+  }
+  .week-row:hover{ background:rgba(63,160,255,0.05); }
+  .week-row:last-child{ border-bottom:none; }
+
+  .week-num{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    font-weight:700;
+    color:var(--bg-deep);
+    background:var(--gold-soft);
+    width:30px; height:30px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+
+  .week-body{ padding-top:1px; }
+  .week-body .wk-date{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent-soft);
+    margin:0 0 3px;
+    display:block;
+  }
+  .week-body .wk-theme{
+    font-size:0.98rem;
+    color:var(--ink);
+    margin:0 0 3px;
+    font-weight:600;
+  }
+  .week-body .wk-manual{
+    font-size:0.85rem;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  details.extra{
+    margin-top:14px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:2px 16px;
+    background:var(--card);
+  }
+  details.extra summary{
+    cursor:pointer;
+    padding:14px 0;
+    font-family:'Work Sans', sans-serif;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--accent-soft);
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  details.extra summary::-webkit-details-marker{ display:none; }
+  details.extra summary::after{
+    content:"+";
+    font-size:18px;
+    color:var(--ink-soft);
+  }
+  details.extra[open] summary::after{ content:"–"; }
+  details.extra[open] summary{ border-bottom:1px solid var(--line); }
+  details.extra .extra-body{ padding:14px 0 16px; font-size:0.92rem; color:var(--ink-soft); }
+  details.extra ul{ margin:0; padding-left:18px; }
+  details.extra li{ margin-bottom:6px; }
+  details.extra p{ margin:0 0 10px; }
+  details.extra p:last-child{ margin-bottom:0; }
+
+  .qr-section{
+    margin-top:48px;
+    background:var(--paper);
+    border-radius:20px;
+    padding:32px 28px;
+    text-align:center;
+    color:#2B2418;
+  }
+  .qr-section h2{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:700;
+    font-size:1.25rem;
+    margin:0 0 6px;
+    color:#2B2418;
+  }
+  .qr-section p{ color:#6b6250; font-size:0.92rem; margin:0 0 22px; }
+
+  #qrcode{
+    display:inline-block;
+    line-height:0;
+    padding:14px;
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.08);
+  }
+
+  .url-fallback{
+    margin-top:16px;
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    word-break:break-all;
+    color:#6b6250;
+  }
+
+  footer{
+    text-align:center;
+    padding:28px 24px 44px;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+  }
+
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<div class="sky">
+  <header>
+    <span class="badge">New session &middot; Aug 23</span>
+    <p class="eyebrow">Draper River View Stake</p>
+    <h1>Mission Prep 2026&ndash;2027</h1>
+    <p class="tagline">For all youth who want to learn more about and prepare for missionary service.</p>
+  </header>
+</div>
+
+<main>
+  <div class="card">
+    <div class="detail-row">
+      <div class="detail-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      </div>
+      <div class="detail-text">
+        <span class="detail-label">When</span>
+        <span class="detail-value">Sundays, 3:30&nbsp;PM</span>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="detail-text">
+        <span class="detail-label">Where</span>
+        <span class="detail-value">Stake Center &mdash; 12101 South 700 West, Draper, Utah</span>
+        <div>
+          <a class="directions-btn" href="https://maps.google.com/?q=12101+South+700+West,+Draper,+Utah" target="_blank" rel="noopener">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            Get directions
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="detail-text">
+        <span class="detail-label">Who</span>
+        <span class="detail-value">All youth interested in missionary service</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="about">
+    <h2>What to expect</h2>
+    <p>Each week we gather to build the skills, habits, and confidence that go into preparing for a mission &mdash; through discussion, practice, and time together as a group. Come as you are and bring a friend.</p>
+  </div>
+
+  <div class="schedule">
+    <h2>Course schedule</h2>
+    <p class="intro">Two sessions run across the school year. Tap a session to see its weekly schedule.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="fall" role="tab" aria-selected="true">Fall 2026</button>
+      <button class="tab-btn" data-tab="spring" role="tab" aria-selected="false">Winter &amp; Spring 2027</button>
+    </div>
+
+    <div class="tab-panel active" id="fall" role="tabpanel">
+      <p class="session-title">&ldquo;Why Should I Serve a Mission?&rdquo;</p>
+      <p class="session-goal"><strong>Goal:</strong> Help youth develop (1) a desire to share the Gospel of Jesus Christ, including through a mission, and (2) an understanding of how sharing the Gospel can bless every aspect of their lives.</p>
+
+      <div class="week-row"><span class="week-num">1</span><div class="week-body"><span class="wk-date">Aug 23</span><p class="wk-theme">Why Serve a Mission? Becoming a Disciple of Jesus Christ</p><p class="wk-manual">Lesson 1: We Invite Others to Come Unto Christ</p></div></div>
+      <div class="week-row"><span class="week-num">2</span><div class="week-body"><span class="wk-date">Aug 30</span><p class="wk-theme">Receiving Your Own Witness: Is the Lord Calling Me?</p><p class="wk-manual">Lesson 2: Introduction to Preach My Gospel</p></div></div>
+      <div class="week-row"><span class="week-num">3</span><div class="week-body"><span class="wk-date">Sept 13</span><p class="wk-theme">How Missionary Service Changes You Forever</p><p class="wk-manual">Lesson 3: Fulfill Your Missionary Purpose</p></div></div>
+      <div class="week-row"><span class="week-num">4</span><div class="week-body"><span class="wk-date">Sept 20</span><p class="wk-theme">Developing Faith Through Sacrifice</p><p class="wk-manual">Lesson 4: Search the Scriptures &amp; Put on the Armor of God</p></div></div>
+      <div class="week-row"><span class="week-num">5</span><div class="week-body"><span class="wk-date">Sept 27</span><p class="wk-theme">Learning to Hear the Spirit Before Your Mission</p><p class="wk-manual">Lesson 8: Seek and Rely on the Spirit</p></div></div>
+      <div class="week-row"><span class="week-num">6</span><div class="week-body"><span class="wk-date">Oct 11</span><p class="wk-theme">Becoming More Like the Savior Through Service</p><p class="wk-manual">Lesson 10: Seek Christlike Attributes</p></div></div>
+      <div class="week-row"><span class="week-num">7</span><div class="week-body"><span class="wk-date">Oct 18</span><p class="wk-theme">The Blessings of Missionary Service Throughout Your Life</p><p class="wk-manual">Lesson 11: Help People Make and Keep Commitments</p></div></div>
+      <div class="week-row"><span class="week-num">8</span><div class="week-body"><span class="wk-date">Oct 25</span><p class="wk-theme">Overcoming Fear, Doubt, and Inadequacy</p><p class="wk-manual">Lesson 12: Adjusting to Missionary Life</p></div></div>
+      <div class="week-row"><span class="week-num">9</span><div class="week-body"><span class="wk-date">Nov 1</span><p class="wk-theme">Preparing Spiritually, Emotionally, and Temporally</p><p class="wk-manual">Lesson 13: Go Forward in Faith</p></div></div>
+      <div class="week-row"><span class="week-num">10</span><div class="week-body"><span class="wk-date">Nov 8</span><p class="wk-theme">Sharing the Gospel Now</p><p class="wk-manual">Lesson 5: Study and Teach the Gospel of Jesus Christ</p></div></div>
+      <div class="week-row"><span class="week-num">11</span><div class="week-body"><span class="wk-date">Nov 15</span><p class="wk-theme">God Has a Plan for Me</p><p class="wk-manual">Skill Practice 3: Teach People How to Pray</p></div></div>
+      <div class="week-row"><span class="week-num">12</span><div class="week-body"><span class="wk-date">Nov 22</span><p class="wk-theme">&ldquo;Here Am I, Send Me&rdquo;</p><p class="wk-manual">Testimony Meeting &amp; Course Review</p></div></div>
+
+      <details class="extra">
+        <summary>Weekly commitments (Fall)</summary>
+        <div class="extra-body">
+          <p>Each class aims to close with one invitation, such as:</p>
+          <ul>
+            <li>Pray about serving a mission</li>
+            <li>Read one chapter of Preach My Gospel</li>
+            <li>Bear testimony to someone</li>
+            <li>Fast for personal revelation</li>
+            <li>Attend the temple</li>
+            <li>Share the gospel once</li>
+            <li>Meet with the bishop about a mission</li>
+            <li>Begin a mission preparation journal</li>
+            <li>Memorize key scriptures</li>
+            <li>Create a personal preparation plan</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="tab-panel" id="spring" role="tabpanel">
+      <p class="session-title">&ldquo;How Can I Effectively Prepare For and Serve a Mission?&rdquo;</p>
+      <p class="session-goal"><strong>Goal:</strong> Help youth develop (1) practical skills to share the gospel, on a mission or not, and (2) a spiritual understanding of how sharing the Gospel can bless every aspect of their lives.</p>
+
+      <div class="week-row"><span class="week-num">1</span><div class="week-body"><span class="wk-date">Jan 24</span><p class="wk-theme">Missionary Purpose Review (Recap Fall)</p><p class="wk-manual">Lesson 3: Fulfill Your Missionary Purpose; PMG Ch. 1: We Invite Others to Come to Jesus Christ</p></div></div>
+      <div class="week-row"><span class="week-num">2</span><div class="week-body"><span class="wk-date">Jan 31</span><p class="wk-theme">Teaching Simply By the Spirit</p><p class="wk-manual">Lesson 5: Study and Teach the Gospel; PMG Ch. 10: Teach by the Spirit</p></div></div>
+      <div class="week-row"><span class="week-num">3</span><div class="week-body"><span class="wk-date">Feb 7</span><p class="wk-theme">Using the Scriptures Effectively</p><p class="wk-manual">Lesson 5; PMG Ch. 10: Use the Scriptures; Skill Practice 2</p></div></div>
+      <div class="week-row"><span class="week-num">4</span><div class="week-body"><span class="wk-date">Feb 21</span><p class="wk-theme">How to Ask Inspired Questions and Testify Naturally</p><p class="wk-manual">Lesson 5; PMG Ch. 10: Share Your Testimony; Skill Practice 4</p></div></div>
+      <div class="week-row"><span class="week-num">5</span><div class="week-body"><span class="wk-date">Feb 28</span><p class="wk-theme">Lesson 1: The Message of the Restoration of the Gospel of Jesus Christ</p><p class="wk-manual">Lesson 6: Practice Teaching; PMG Ch. 3</p></div></div>
+      <div class="week-row"><span class="week-num">6</span><div class="week-body"><span class="wk-date">Mar 7</span><p class="wk-theme">Lesson 2: Heavenly Father&rsquo;s Plan of Salvation</p><p class="wk-manual">Lesson 6: Practice Teaching; PMG Ch. 3</p></div></div>
+      <div class="week-row"><span class="week-num">7</span><div class="week-body"><span class="wk-date">Mar 14</span><p class="wk-theme">Lesson 3: The Gospel of Jesus Christ</p><p class="wk-manual">Lesson 6: Practice Teaching; PMG Ch. 3</p></div></div>
+      <div class="week-row"><span class="week-num">8</span><div class="week-body"><span class="wk-date">Mar 21</span><p class="wk-theme">Lesson 4: Becoming Lifelong Disciples of Jesus Christ</p><p class="wk-manual">Lesson 6: Practice Teaching; PMG Ch. 3</p></div></div>
+      <div class="week-row"><span class="week-num">9</span><div class="week-body"><span class="wk-date">Apr 11</span><p class="wk-theme">Helping People Make and Keep Commitments, Including Baptism</p><p class="wk-manual">Lesson 7: The Invitation to Be Baptized and Confirmed; PMG Ch. 3, 11 &amp; 12</p></div></div>
+      <div class="week-row"><span class="week-num">10</span><div class="week-body"><span class="wk-date">Apr 18</span><p class="wk-theme">Companionship Unity, Obedience, Planning and Goal Setting</p><p class="wk-manual">PMG Ch. 8</p></div></div>
+      <div class="week-row"><span class="week-num">11</span><div class="week-body"><span class="wk-date">Apr 25</span><p class="wk-theme">Practical Preparation for Missions</p><p class="wk-manual">Lesson 12: Adjusting to Missionary Life</p></div></div>
+      <div class="week-row"><span class="week-num">12</span><div class="week-body"><span class="wk-date">May 2</span><p class="wk-theme">&ldquo;Go Forth and Serve&rdquo;</p><p class="wk-manual">Testimony Meeting &amp; Course Review</p></div></div>
+
+      <details class="extra">
+        <summary>Practical activities (Spring)</summary>
+        <div class="extra-body">
+          <ul>
+            <li>Teaching a five-minute lesson</li>
+            <li>Giving a one-minute testimony</li>
+            <li>Practicing invitations</li>
+            <li>Teaching with only the scriptures</li>
+            <li>Practicing first contacts</li>
+            <li>Handling difficult questions</li>
+            <li>Teaching through role play</li>
+            <li>Companion planning</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <details class="extra">
+      <summary>General approach</summary>
+      <div class="extra-body">
+        <p>Returned missionaries are invited most weeks for a short discussion of their mission and a testimony related to that week&rsquo;s topic &mdash; for example, &ldquo;Why I Decided to Serve,&rdquo; &ldquo;My Hardest Week,&rdquo; or &ldquo;What I Wish I Had Known at 16&rdquo; in the fall, and demonstrated teaching or practiced first contacts in the spring.</p>
+        <p>Fall classes build toward weekly commitments that lead to a mission; spring classes build in hands-on practice to prepare for one.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="qr-section">
+    <h2>Share this page</h2>
+    <p>Scan to open this page on your phone.</p>
+    <div id="qrcode"></div>
+    <div class="url-fallback" id="url-fallback"></div>
+  </div>
+</main>
+
+<footer>
+  Draper River View Stake &middot; Mission Prep 2026&ndash;2027
+</footer>
+
+<script>
+  const pageUrl = window.location.href;
+  document.getElementById('url-fallback').textContent = pageUrl;
+  new QRCode(document.getElementById("qrcode"), {
+    text: pageUrl,
+    width: 176,
+    height: 176,
+    colorDark: "#0B1530",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = { fall: document.getElementById('fall'), spring: document.getElementById('spring') };
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      Object.values(panels).forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected','true');
+      panels[btn.dataset.tab].classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
